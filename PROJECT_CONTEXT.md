@@ -28,4 +28,4 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - Models are not written until the ER diagram is reviewed against the SRS.
 
 ## Current status
-Phase 0: setup in progress.
+Phase 0: Django project and nine apps created; ER review against the SRS is next.
