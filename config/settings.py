@@ -37,6 +37,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+        "apps.core",
+    "apps.accounts",
+    "apps.academics",
+    "apps.attendance",
+    "apps.exams",
+    "apps.assignments",
+    "apps.announcements",
+    "apps.leaves",
+    "apps.answersheets",
 ]
 
 MIDDLEWARE = [
