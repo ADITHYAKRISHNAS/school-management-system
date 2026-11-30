@@ -10,3 +10,4 @@
 - Created the Django project and learned what each file does.
 - Created nine apps. Fixed a missing-files problem by reading the git history and merging the setup branch.
 - Decided how to fix each gap; learned to store facts and calculate conclusions.
+- Created account app migration and done super admin    
