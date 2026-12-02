@@ -28,4 +28,4 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - Models are not written until the ER diagram is reviewed against the SRS.
 
 ## Current status
-Milestone v0.1: custom User model done; profile models next.
+Milestone v0.1: account models done; academic models next.
