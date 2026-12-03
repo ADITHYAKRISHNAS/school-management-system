@@ -1,7 +1,8 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import F, Q
 
-from apps.accounts.models import TeacherProfile
+from apps.accounts.models import StudentProfile, TeacherProfile
 from apps.core.models import TimeStampedModel
 
 
@@ -72,3 +73,72 @@ class Subject(TimeStampedModel):
 
     def __str__(self):
         return f"{self.name} ({self.code})"
+
+
+class ClassSubject(TimeStampedModel):
+    """One row means: this subject is taught in this class by this teacher.
+    The teacher is optional so a subject can be added before one is assigned."""
+
+    school_class = models.ForeignKey(
+        SchoolClass, on_delete=models.CASCADE, related_name="class_subjects"
+    )
+    subject = models.ForeignKey(
+        Subject, on_delete=models.PROTECT, related_name="class_subjects"
+    )
+    teacher = models.ForeignKey(
+        TeacherProfile,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="class_subjects",
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["school_class", "subject"], name="uniq_subject_per_class"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.subject.name} - {self.school_class}"
+
+
+class Enrollment(TimeStampedModel):
+    """A student's place in a class for one academic year.
+    One row per student per year, so promotion keeps history."""
+
+    student = models.ForeignKey(
+        StudentProfile, on_delete=models.PROTECT, related_name="enrollments"
+    )
+    school_class = models.ForeignKey(
+        SchoolClass, on_delete=models.PROTECT, related_name="enrollments"
+    )
+    academic_year = models.ForeignKey(
+        AcademicYear, on_delete=models.PROTECT, related_name="enrollments"
+    )
+    roll_number = models.PositiveIntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["student", "academic_year"], name="one_class_per_year"
+            ),
+            models.UniqueConstraint(
+                fields=["school_class", "roll_number"],
+                condition=Q(roll_number__isnull=False),
+                name="uniq_roll_per_class",
+            ),
+        ]
+
+    def clean(self):
+        # The class already belongs to a year, so the two must agree.
+        if self.school_class_id and self.academic_year_id:
+            if self.school_class.academic_year_id != self.academic_year_id:
+                raise ValidationError(
+                    "This class does not belong to the selected academic year."
+                )
+
+    def __str__(self):
+        return f"{self.student} -> {self.school_class}"
+
