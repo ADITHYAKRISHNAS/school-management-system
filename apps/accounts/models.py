@@ -1,6 +1,6 @@
-from django.contrib.auth.models import AbstractUser, UserManager
+from django.contrib.auth.models import AbstractUser, UserManager # defult and and user
 from django.db import models
-from apps.core.models import TimeStampedModel
+from apps.core.models import TimeStampedModel #time stamped imported
 
 
 class Role(models.TextChoices):

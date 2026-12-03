@@ -11,3 +11,6 @@
 - Created nine apps. Fixed a missing-files problem by reading the git history and merging the setup branch.
 - Decided how to fix each gap; learned to store facts and calculate conclusions.
 - Created account app migration and done super admin    
+## Day 3
+- A form check only protects one page, but a database constraint protects
+  the data no matter how it is saved.
