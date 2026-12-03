@@ -14,3 +14,9 @@
 ## Day 3
 - A form check only protects one page, but a database constraint protects
   the data no matter how it is saved.
+
+## Day 4
+- Account and academic structure models under Unreleased.
+- An audit log must be append-only because if entries can be edited or deleted, it can no longer prove who did what, so nobody can trust it.
+
+
