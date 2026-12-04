@@ -1,25 +1,18 @@
-# School Management System
-
-A web application for managing a school's students, staff, attendance,
-exams, assignments, leave and announcements, with role-based access for
-six user types.
-
 ## Status
-Under development. Current milestone: v0.1 (setup and models).
+Version 0.1.0: foundation. Setup, user accounts with roles, and the
+academic structure exist and are managed through the Django admin.
+Login screens and feature pages arrive from v0.2.
 
-## Tech stack
-Django 5.2 LTS, HTML, CSS, vanilla JavaScript, SQLite (PostgreSQL planned).
+## Setup (Windows PowerShell)
+    git clone https://github.com/ADITHYAKRISHNAS/school-management-system.git
+    cd school-management-system
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+    python manage.py migrate
+    python manage.py createsuperuser
+    python manage.py runserver
 
-## Roles
-Management, Principal, Teacher, Non-Teaching Staff, Student, Parent.
+Then open http://127.0.0.1:8000/admin/
 
-## Documentation
-- Requirements: docs/ (SRS)
-- Design: docs/ (ER diagram, data flow diagram)
-- Decisions: docs/decisions/
-- Progress: CHANGELOG.md and the SMS Development project board
-- UI mockups: docs/design/ (login, management dashboard, teacher attendance)
-
-## Setup
-Instructions will be added once the project runs.
-
+Development settings only. Production configuration is planned for v1.0.
