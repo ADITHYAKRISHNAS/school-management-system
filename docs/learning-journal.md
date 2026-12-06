@@ -20,3 +20,8 @@
 - An audit log must be append-only because if entries can be edited or deleted, it can no longer prove who did what, so nobody can trust it.
 
 
+## Day 5
+
+- Learned the difference between authentication and authorisation.
+
+
