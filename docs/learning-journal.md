@@ -26,3 +26,6 @@
 - Learned the difference between authentication and authorisation.
 
 
+## Day 5
+
+- Learned the difference between authentication and authorisation.
