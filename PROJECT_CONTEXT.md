@@ -28,4 +28,4 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - Models are not written until the ER diagram is reviewed against the SRS.
 
 ## Current status
-Milestone v0.1: account, academic and core models done; milestone release next.
+v0.1.0 released. Next: milestone v0.2, login and roles.

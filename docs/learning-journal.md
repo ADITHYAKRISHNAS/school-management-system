@@ -19,9 +19,13 @@
 - Account and academic structure models under Unreleased.
 - An audit log must be append-only because if entries can be edited or deleted, it can no longer prove who did what, so nobody can trust it.
 
+## Day 5
+- Released v0.1.0. Learned why to test the README from a fresh clone.
+
+# Day 6
+- Learned the difference between authentication and authorisation.
+
 
 ## Day 5
 
 - Learned the difference between authentication and authorisation.
-
-

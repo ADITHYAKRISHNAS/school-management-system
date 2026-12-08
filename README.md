@@ -23,3 +23,5 @@ Management, Principal, Teacher, Non-Teaching Staff, Student, Parent.
 ## Setup
 Instructions will be added once the project runs.
 
+Copy-Item .env.example .env
+(edit .env and set SECRET_KEY to a new random value)
