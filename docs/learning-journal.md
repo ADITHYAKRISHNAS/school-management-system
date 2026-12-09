@@ -1,31 +1,39 @@
 # Learning Journal
 
 ## Day 1
+
 - Did: created the repo, docs folder and empty document files.
 - Learned: why a project keeps its decisions in writing.
 - Confused: (write what actually confused you, even if small)
 - Designed UI mockups for 3 screens and mapped them to SRS requirements.
 
 ## Day 2
+
 - Created the Django project and learned what each file does.
 - Created nine apps. Fixed a missing-files problem by reading the git history and merging the setup branch.
 - Decided how to fix each gap; learned to store facts and calculate conclusions.
-- Created account app migration and done super admin    
+- Created account app migration and done super admin
+
 ## Day 3
+
 - A form check only protects one page, but a database constraint protects
   the data no matter how it is saved.
 
 ## Day 4
+
 - Account and academic structure models under Unreleased.
 - An audit log must be append-only because if entries can be edited or deleted, it can no longer prove who did what, so nobody can trust it.
+
 
 ## Day 5
 - Released v0.1.0. Learned why to test the README from a fresh clone.
 
-# Day 6
-- Learned the difference between authentication and authorisation.
 
+## Day 6
 
-## Day 5
+- Learned that a secret pushed to GitHub stays in the history forever, so the fix is to change the key, not just delete it.
 
-- Learned the difference between authentication and authorisation.
+## Day 7
+
+- `{% csrf_token %}` adds a hidden one-time code to a form, so Django can reject forms submitted by other websites.
+
