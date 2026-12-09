@@ -1,0 +1,11 @@
+{% extends "app_base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h3>Welcome, {{ user.username }}</h3>
+  <p class="note">Your role: {{ user.get_role_display }}. Role-based dashboards arrive in the next steps.</p>
+</div>
+{% endblock %}

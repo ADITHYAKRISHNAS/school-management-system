@@ -28,4 +28,4 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - Models are not written until the ER diagram is reviewed against the SRS.
 
 ## Current status
-v0.1.0 released. Next: milestone v0.2, login and roles.
+v0.2 in progress: base template and login page done; logout and role dashboards next.

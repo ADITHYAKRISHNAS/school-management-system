@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app">
+  <aside class="side">
+    <div class="brand">School Management<small>{{ user.get_role_display }}</small></div>
+    <nav class="nav">
+      {% block nav %}
+        <a class="on" href="{% url 'core:dashboard' %}">Dashboard</a>
+      {% endblock %}
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <h1>{% block heading %}{% endblock %}</h1>
+      <div class="user">{{ user.username }}</div>
+    </header>
+    {% include "partials/messages.html" %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

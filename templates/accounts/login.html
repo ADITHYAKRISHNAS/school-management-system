@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in - School Management{% endblock %}
+
+{% block body %}
+<div class="login">
+  <section class="login-intro">
+    <h1>One place for every class, mark and message.</h1>
+    <p>Attendance, exams, homework and leave for management, teachers, students and parents.</p>
+  </section>
+
+  <section class="login-panel">
+    <form method="post" class="card login-card">
+      {% csrf_token %}
+      <h2>Sign in</h2>
+      <p class="note">Use the username your school gave you. Both fields are required.</p>
+
+      {% for error in form.non_field_errors %}
+        <div class="alert" role="alert">{{ error }}</div>
+      {% endfor %}
+
+      <div class="field">{{ form.username.label_tag }}{{ form.username }}</div>
+      <div class="field">{{ form.password.label_tag }}{{ form.password }}</div>
+
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn">Sign in</button>
+      <p class="note">Forgot your password? Ask the school office to reset it.</p>
+    </form>
+  </section>
+</div>
+{% endblock %}
