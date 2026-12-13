@@ -13,7 +13,13 @@
   <div class="main">
     <header class="top">
       <h1>{% block heading %}{% endblock %}</h1>
-      <div class="user">{{ user.username }}</div>
+      <div class="user">
+        {{ user.username }}
+        <form method="post" action="{% url 'accounts:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="link-btn">Sign out</button>
+        </form>
+      </div>
     </header>
     {% include "partials/messages.html" %}
     {% block content %}{% endblock %}

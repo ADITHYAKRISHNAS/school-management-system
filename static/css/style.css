@@ -43,6 +43,9 @@ h1, h2, h3 { line-height: 1.2; }
 .top { display: flex; justify-content: space-between; align-items: center; height: 68px; }
 .user { color: var(--muted); }
 
+.user { display: flex; align-items: center; gap: 14px; }
+.link-btn { background: none; border: 0; color: var(--teal); font: inherit; cursor: pointer; text-decoration: underline; }
+
 /* Phones (UI-2) */
 @media (max-width: 760px) {
   .login { flex-direction: column; }
