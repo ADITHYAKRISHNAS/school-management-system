@@ -18,6 +18,7 @@
       <h1>{% block heading %}{% endblock %}</h1>
       <div class="user">
         {{ user.username }}
+        <a href="{% url 'accounts:password_change' %}">Change password</a>
         <form method="post" action="{% url 'accounts:logout' %}">
           {% csrf_token %}
           <button type="submit" class="link-btn">Sign out</button>

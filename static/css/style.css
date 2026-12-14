@@ -5,16 +5,22 @@
 * { box-sizing: border-box; margin: 0; }
 body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
 h1, h2, h3 { line-height: 1.2; }
+a { color: var(--teal); }
 .note { color: var(--muted); font-size: 13px; }
 
 /* Cards, fields, buttons */
 .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.narrow { max-width: 460px; }
 .field { margin: 14px 0; }
 .field label { display: block; margin-bottom: 6px; font-weight: 600; }
 .field input { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; }
+.helptext { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.helptext ul { padding-left: 18px; }
+.errorlist { list-style: none; padding: 0; color: var(--red); font-size: 13px; margin-top: 6px; }
 .btn { display: block; width: 100%; background: var(--teal); color: #fff; border: 0; border-radius: 8px;
        padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; margin: 18px 0 12px; }
 .btn:hover { filter: brightness(0.92); }
+.link-btn { background: none; border: 0; color: var(--teal); font: inherit; cursor: pointer; text-decoration: underline; }
 :focus-visible { outline: 3px solid #86c5bf; outline-offset: 2px; }
 
 /* Messages and alerts */
@@ -22,6 +28,12 @@ h1, h2, h3 { line-height: 1.2; }
 .messages { list-style: none; padding: 0; margin-bottom: 16px; }
 .msg { background: #e3f3ea; color: #2E6B47; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; }
 .msg.error { background: #f9e3e1; color: var(--red); }
+
+/* Tables and paging */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; font-size: 13px; }
+.pager { margin-top: 14px; color: var(--muted); }
 
 /* Login page: intro panel + form panel */
 .login { display: flex; min-height: 100vh; }
@@ -41,10 +53,7 @@ h1, h2, h3 { line-height: 1.2; }
 .nav a.on { background: #2c4070; color: #fff; font-weight: 600; }
 .main { flex: 1; padding: 0 32px 32px; }
 .top { display: flex; justify-content: space-between; align-items: center; height: 68px; }
-.user { color: var(--muted); }
-
-.user { display: flex; align-items: center; gap: 14px; }
-.link-btn { background: none; border: 0; color: var(--teal); font: inherit; cursor: pointer; text-decoration: underline; }
+.user { display: flex; align-items: center; gap: 14px; color: var(--muted); }
 
 /* Phones (UI-2) */
 @media (max-width: 760px) {
@@ -54,4 +63,5 @@ h1, h2, h3 { line-height: 1.2; }
   .app { flex-direction: column; }
   .side { width: 100%; }
   .main { padding: 0 16px 24px; }
+  .top { height: auto; padding: 14px 0; flex-wrap: wrap; gap: 8px; }
 }
