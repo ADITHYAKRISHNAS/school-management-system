@@ -5,7 +5,24 @@
 
 {% block content %}
 <div class="card">
-  <h3>User management</h3>
-  <p class="note">Management only. The full screen arrives in milestone v0.3.</p>
+  <table>
+    <tr><th>Username</th><th>Role</th><th>Status</th><th></th></tr>
+    {% for u in page %}
+      <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.get_role_display|default:"No role" }}</td>
+        <td>{% if u.is_active %}Active{% else %}Deactivated{% endif %}</td>
+        <td><a href="{% url 'accounts:reset_password' u.pk %}">Reset password</a></td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  {% if page.has_other_pages %}
+    <p class="pager">
+      {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}
+      Page {{ page.number }} of {{ page.paginator.num_pages }}
+      {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}
+    </p>
+  {% endif %}
 </div>
 {% endblock %}
