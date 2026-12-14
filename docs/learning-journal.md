@@ -38,4 +38,7 @@
 - `{% csrf_token %}` adds a hidden one-time code to a form, so Django can reject forms submitted by other websites.
 
 ## Day 8
-- - Logout is a POST form with {% csrf_token %}, and Django's LogoutView rejects GET with 405. Typing /accounts/logout/ in the address bar sends a GET, so it fails. A forged form on another site sends a POST but can't read the token, so Django rejects it with 403.
+- Logout is a POST form with {% csrf_token %}, and Django's LogoutView rejects GET with 405. Typing /accounts/logout/ in the address bar sends a GET, so it fails. A forged form on another site sends a POST but can't read the token, so Django rejects it with 403.
+
+## Day 9
+- Hiding a link only stops someone from clicking it. They can still type the page's address, so the server must check the role on every request.

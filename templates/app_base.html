@@ -7,6 +7,9 @@
     <nav class="nav">
       {% block nav %}
         <a class="on" href="{% url 'core:dashboard' %}">Dashboard</a>
+        {% if user.role == "management" %}
+          <a href="{% url 'accounts:user_list' %}">Users</a>
+        {% endif %}
       {% endblock %}
     </nav>
   </aside>
