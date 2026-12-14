@@ -1,8 +1,8 @@
-from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
 from django.shortcuts import render
 
 from apps.accounts.models import Role
+
+from .permissions import role_required
 
 # One place that says which dashboard each role sees (FR-1.2).
 DASHBOARD_TEMPLATES = {
@@ -15,10 +15,6 @@ DASHBOARD_TEMPLATES = {
 }
 
 
-@login_required
+@role_required(*DASHBOARD_TEMPLATES)
 def dashboard(request):
-    template = DASHBOARD_TEMPLATES.get(request.user.role)
-    if template is None:
-        # Unknown or empty role: deny by default.
-        raise PermissionDenied
-    return render(request, template)
+    return render(request, DASHBOARD_TEMPLATES[request.user.role])

@@ -1,0 +1,12 @@
+{% extends "app_base.html" %}
+
+{% block title %}Access denied{% endblock %}
+{% block heading %}Access denied{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h3>You don't have access to this page</h3>
+  <p>Your role ({{ user.get_role_display|default:"none" }}) can't open it. If you think this is a mistake, ask the school office.</p>
+  <p><a href="{% url 'core:dashboard' %}">Go to your dashboard</a></p>
+</div>
+{% endblock %}

@@ -28,5 +28,5 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - Models are not written until the ER diagram is reviewed against the SRS.
 
 ## Current status
-v0.2 in progress: login, logout and role dashboards done; role-required decorator next.
+v0.2 in progress: role_required decorator and 403 page done (ADR-003); password change and reset next.
 
