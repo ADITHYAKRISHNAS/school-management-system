@@ -44,3 +44,7 @@
 - Hiding a link only stops someone from clicking it. They can still type the page's address, so the server must check the role on every request.
 
 - A password change ends other sessions because Django stores a fingerprint of the password hash in each session. When the password changes, the fingerprints no longer match, so a forgotten login on a shared computer stops working, and only the browser that made the change stays signed in.
+
+##  Day 10
+
+- Learned that the lockout is checked before the password, so a locked-out attacker can't tell whether a guess was right.
