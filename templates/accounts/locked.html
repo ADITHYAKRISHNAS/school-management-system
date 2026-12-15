@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Account locked{% endblock %}
+
+{% block body %}
+<div class="login">
+  <section class="login-panel" style="flex: 1;">
+    <div class="card login-card">
+      <h2>Too many failed attempts</h2>
+      <div class="alert" role="alert">
+        Sign-in is paused for this account for 15 minutes.
+      </div>
+      <p>Wait 15 minutes and try again, or ask the school office to unlock it.</p>
+      <p><a href="{% url 'accounts:login' %}">Back to sign in</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

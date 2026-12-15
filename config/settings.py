@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 from decouple import Csv, config
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -37,7 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-        "apps.core",
+    "apps.core",
     "apps.accounts",
     "apps.academics",
     "apps.attendance",
@@ -46,6 +47,7 @@ INSTALLED_APPS = [
     "apps.announcements",
     "apps.leaves",
     "apps.answersheets",
+    "axes",
 ]
 
 MIDDLEWARE = [
@@ -56,6 +58,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "axes.middleware.AxesMiddleware",
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -149,3 +152,15 @@ PAGE_SIZE = 25
 # URL pattern for this folder, so files can only be served by a view that
 # checks permission.
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
+
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",   # must be first
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+
+AXES_FAILURE_LIMIT = 5                       # failed attempts allowed
+AXES_COOLOFF_TIME = timedelta(minutes=15)    # how long the lock lasts
+AXES_LOCKOUT_PARAMETERS = ["username"]       # count failures per account
+AXES_RESET_ON_SUCCESS = True                 # "consecutive": a good login clears the count
+AXES_LOCKOUT_TEMPLATE = "accounts/locked.html"
