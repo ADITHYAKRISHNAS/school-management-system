@@ -48,3 +48,6 @@
 ##  Day 10
 
 - Learned that the lockout is checked before the password, so a locked-out attacker can't tell whether a guess was right.
+
+## Day 11
+- A test that can't fail proves nothing. To check a test is real, I break the code on purpose (for example, remove @role_required) and confirm the test goes red, then restore it.
