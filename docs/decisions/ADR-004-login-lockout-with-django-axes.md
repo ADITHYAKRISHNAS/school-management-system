@@ -19,3 +19,5 @@ in home-made counters.
   admin or with axes_reset_username.
 - Possible later improvements: lock by username plus IP, notify Management
   of repeated lockouts, add a CAPTCHA.
+
+- A locked account gets HTTP 429 (axes default), not 403.

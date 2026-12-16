@@ -28,4 +28,4 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - Models are not written until the ER diagram is reviewed against the SRS.
 
 ## Current status
-set the status to v0.2 in progress: login lockout done (ADR-004); permission tests next.
+v0.2: all seven issues done; release v0.2.0 next.
