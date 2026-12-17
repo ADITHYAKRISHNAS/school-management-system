@@ -26,6 +26,7 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - A student's class is stored in an Enrollment table, one row per year.
 - Sessions expire after 30 minutes of inactivity. Time zone: Asia/Kolkata.
 - Models are not written until the ER diagram is reviewed against the SRS.
+- Role is fixed at account creation; user and profile are saved atomically (ADR-005).
 
 ## Current status
-v0.2: all seven issues done; release v0.2.0 next.
+v0.2.0 released. Milestone v0.3 planned, 10 issues; starting with role-based sideba

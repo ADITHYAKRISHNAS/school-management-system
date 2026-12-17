@@ -51,3 +51,12 @@
 
 ## Day 11
 - A test that can't fail proves nothing. To check a test is real, I break the code on purpose (for example, remove @role_required) and confirm the test goes red, then restore it.
+
+## Day 12
+## Milestone v0.2: Login and roles (released as v0.2.0)
+- Did: set up secrets in .env, built the login page and role dashboards, wrote the role_required decorator, password change and reset, login lockout with django-axes, and my first automated tests. Tagged v0.2.0.
+- Learned: hiding a menu link is not security, because the server must check every request. A test only counts if it can fail, so I removed a decorator on purpose and watched the tests go red. When many errors appear, read from the first root cause upward, because one database error made nine others.
+- Mistakes: a test created the same username twice in a loop, and I assumed the lockout returned 403 when django-axes returns 429. The tests caught both.
+- Confused: (write what actually confused you, even if it was small)
+
+- N+1 query (my guess): when a page loads a list of items with one query, then runs one extra query for each item to get related data. So 25 rows means 26 queries instead of 2. It makes pages slow. I think the fix is to fetch the related data together in advance. I'll learn the proper fix in the user list step.
