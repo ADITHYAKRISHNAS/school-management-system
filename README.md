@@ -5,7 +5,12 @@ exams, assignments, leave and announcements, with role-based access for
 six user types.
 
 ## Status
-Under development. Current milestone: v0.1 (setup and models).
+Version 0.2.0: login and access control. Users sign in and see a dashboard
+for their role. Every protected page is checked on the server. Feature
+pages arrive from v0.3.
+
+## Running the tests
+    python manage.py test
 
 ## Tech stack
 Django 5.2 LTS, HTML, CSS, vanilla JavaScript, SQLite (PostgreSQL planned).
