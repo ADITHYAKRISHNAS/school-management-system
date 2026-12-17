@@ -5,14 +5,7 @@ from . import views
 app_name = "accounts"
 
 urlpatterns = [
-    path(
-        "login/",
-        auth_views.LoginView.as_view(
-            template_name="accounts/login.html",
-            redirect_authenticated_user=True,
-        ),
-        name="login",
-    ),
+        path("login/",auth_views.LoginView.as_view(template_name="accounts/login.html",redirect_authenticated_user=True,),name="login",),
         path("logout/", auth_views.LogoutView.as_view(), name="logout"),
         path("users/", views.user_list, name="user_list"),
         path("password/change/", views.SMSPasswordChangeView.as_view(), name="password_change"),

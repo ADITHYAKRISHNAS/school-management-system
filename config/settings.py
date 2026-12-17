@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 from decouple import Csv, config
 from datetime import timedelta
+import sys
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -164,3 +165,6 @@ AXES_COOLOFF_TIME = timedelta(minutes=15)    # how long the lock lasts
 AXES_LOCKOUT_PARAMETERS = ["username"]       # count failures per account
 AXES_RESET_ON_SUCCESS = True                 # "consecutive": a good login clears the count
 AXES_LOCKOUT_TEMPLATE = "accounts/locked.html"
+
+if "test" in sys.argv:
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]    
