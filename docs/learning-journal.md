@@ -60,3 +60,6 @@
 - Confused: (write what actually confused you, even if it was small)
 
 - N+1 query (my guess): when a page loads a list of items with one query, then runs one extra query for each item to get related data. So 25 rows means 26 queries instead of 2. It makes pages slow. I think the fix is to fetch the related data together in advance. I'll learn the proper fix in the user list step.
+
+## Day 13
+- A context processor is a function Django runs on every page, and whatever it returns is available in every template. I used one to build the sidebar menu, so no view has to pass it in.

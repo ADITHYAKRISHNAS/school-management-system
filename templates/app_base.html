@@ -5,12 +5,10 @@
   <aside class="side">
     <div class="brand">School Management<small>{{ user.get_role_display }}</small></div>
     <nav class="nav">
-      {% block nav %}
-        <a class="on" href="{% url 'core:dashboard' %}">Dashboard</a>
-        {% if user.role == "management" %}
-          <a href="{% url 'accounts:user_list' %}">Users</a>
-        {% endif %}
-      {% endblock %}
+    <nav class="nav">
+      {% for item in menu_items %}
+        <a href="{{ item.url }}"{% if item.active %} class="on" aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
     </nav>
   </aside>
   <div class="main">

@@ -27,6 +27,7 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - Sessions expire after 30 minutes of inactivity. Time zone: Asia/Kolkata.
 - Models are not written until the ER diagram is reviewed against the SRS.
 - Role is fixed at account creation; user and profile are saved atomically (ADR-005).
+- Sidebar defined in apps/core/menu.py; every new page adds its link there.
 
 ## Current status
 v0.2.0 released. Milestone v0.3 planned, 10 issues; starting with role-based sideba
