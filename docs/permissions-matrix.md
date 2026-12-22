@@ -24,3 +24,4 @@ Source: SRS section 2.6. Enforced on the server for every view (NFR-6).
 - A user with no role, or an unknown role, is denied everywhere.
 - Superusers created with createsuperuser get the Management role.
 - Deactivated users (is_active = False) cannot log in.
+- Only Management creates, edits and deactivates accounts. Every user may edit permitted fields of their own profile (FR-2.8).

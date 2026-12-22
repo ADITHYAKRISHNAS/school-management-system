@@ -1,3 +1,4 @@
+from .menu import MENU_ITEMS
 from django.test import TestCase
 from django.urls import reverse
 
@@ -42,3 +43,37 @@ class DashboardTests(TestCase):
             response,
             f"{reverse('accounts:login')}?next={self.url}",
         )
+
+
+class MenuTests(TestCase):
+    def setUp(self):
+        # Create each role's user once, so usernames never repeat.
+        self.users = {role: make_user(role, username=f"m_{role}") for role in Role.values}
+
+    def test_each_role_sees_only_its_own_links(self):
+        """UI-1: the menu shows only what the role may use."""
+        for role, user in self.users.items():
+            with self.subTest(role=role):
+                self.client.force_login(user)
+                response = self.client.get(reverse("core:dashboard"))
+                shown = [i["label"] for i in response.context["menu_items"]]
+                expected = [i.label for i in MENU_ITEMS if role in i.roles]
+                self.assertEqual(shown, expected)
+                self.client.logout()
+
+    def test_menu_matches_the_lock(self):
+        """The menu and @role_required must agree for every item and role."""
+        for item in MENU_ITEMS:
+            url = reverse(item.url_name)
+            for role, user in self.users.items():
+                with self.subTest(item=item.label, role=role):
+                    self.client.force_login(user)
+                    expected = 200 if role in item.roles else 403
+                    self.assertEqual(self.client.get(url).status_code, expected)
+                    self.client.logout()
+
+    def test_user_without_a_role_has_an_empty_menu(self):
+        user = make_user("", username="norole")
+        self.client.force_login(user)
+        response = self.client.get(reverse("accounts:password_change"))
+        self.assertEqual(response.context["menu_items"], [])

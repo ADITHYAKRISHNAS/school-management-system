@@ -16,6 +16,9 @@ Run all tests: python manage.py test
 | FR-1.7 | Lock after 5 failures; correct password refused while locked; count resets on success | LockoutTests |
 | FR-2.7 | Deactivated users cannot log in | LoginTests.test_deactivated_user_cannot_log_in |
 
+## v0.3
+| UI-1 | Menu shows only permitted links; menu and lock agree | MenuTests |.
+
 ## Rule
 A new view without @role_required is a bug. Every new feature adds its
 permission tests here before it is merged.
