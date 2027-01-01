@@ -1,0 +1,13 @@
+{% extends "app_base.html" %}
+
+{% block title %}Add user{% endblock %}
+{% block heading %}Add user{% endblock %}
+
+{% block content %}
+<p class="note">Choose the role first. It cannot be changed after the account is created.</p>
+<div class="role-grid">
+  {% for value, label in roles %}
+    <a class="role-card" href="{% url 'accounts:user_create' value %}">{{ label }}</a>
+  {% endfor %}
+</div>
+{% endblock %}

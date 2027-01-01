@@ -63,3 +63,9 @@
 
 ## Day 13
 - A context processor is a function Django runs on every page, and whatever it returns is available in every template. I used one to build the sidebar menu, so no view has to pass it in.
+
+# Day 14
+
+- `transaction.atomic` makes several database saves succeed or fail together.
+  I used it so a user and their profile are never saved half-way: if the
+  profile fails, the user is undone too.

@@ -1,0 +1,22 @@
+{% extends "app_base.html" %}
+
+{% block title %}Add {{ role_label|lower }}{% endblock %}
+{% block heading %}Add {{ role_label|lower }}{% endblock %}
+
+{% block content %}
+<form method="post" class="card narrow">
+  {% csrf_token %}
+  <h3>Account</h3>
+  {% include "partials/form_fields.html" with form=account_form %}
+
+  {% if profile_form %}
+    <h3>{{ role_label }} details</h3>
+    {% include "partials/form_fields.html" with form=profile_form %}
+  {% else %}
+    <p class="note">{{ role_label }} accounts have no extra profile details.</p>
+  {% endif %}
+
+  <button type="submit" class="btn">Create account</button>
+  <a href="{% url 'accounts:user_list' %}">Cancel</a>
+</form>
+{% endblock %}
