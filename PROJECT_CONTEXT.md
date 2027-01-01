@@ -30,4 +30,5 @@ answer-sheet requests (private PDF downloads), dashboards, CSV reports.
 - Sidebar defined in apps/core/menu.py; every new page adds its link there.
 
 ## Current status
-v0.2.0 released. Milestone v0.3 planned, 10 issues; starting with role-based sideba
+v0.3 in progress: create user with profile done; edit users next.
+

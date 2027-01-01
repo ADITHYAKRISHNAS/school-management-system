@@ -18,6 +18,7 @@ Run all tests: python manage.py test
 
 ## v0.3
 | UI-1 | Menu shows only permitted links; menu and lock agree | MenuTests |.
+| FR-2.1 to FR-2.4, ADR-005 | Account and matching profile created atomically; role fixed by address; audit entry | UserCreateTests |.
 
 ## Rule
 A new view without @role_required is a bug. Every new feature adds its

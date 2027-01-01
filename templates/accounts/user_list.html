@@ -4,6 +4,7 @@
 {% block heading %}Users{% endblock %}
 
 {% block content %}
+<p class="page-actions"><a class="btn btn-inline" href="{% url 'accounts:user_create_choose' %}">Add user</a></p>
 <div class="card">
   <table>
     <tr><th>Username</th><th>Role</th><th>Status</th><th></th></tr>

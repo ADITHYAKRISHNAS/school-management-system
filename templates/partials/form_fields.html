@@ -2,7 +2,7 @@
   <div class="alert" role="alert">{{ error }}</div>
 {% endfor %}
 {% for field in form %}
-  <div class="field">
+  <div class="field{% if field.field.required %} required{% endif %}">
     {{ field.label_tag }}
     {{ field }}
     {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}

@@ -10,4 +10,6 @@ urlpatterns = [
         path("users/", views.user_list, name="user_list"),
         path("password/change/", views.SMSPasswordChangeView.as_view(), name="password_change"),
         path("users/<int:user_id>/reset-password/", views.reset_password, name="reset_password"),
+        path("users/new/", views.user_create_choose, name="user_create_choose"),
+        path("users/new/<str:role>/", views.user_create, name="user_create"),        
 ]
